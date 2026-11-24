@@ -1,0 +1,15 @@
+{
+  "name": "opencode-teach-me",
+  "version": "0.1.0",
+  "description": "Turn any input (a topic, tweet thread, URL, book chapter, code, course episode, language goal) into short interactive lessons: driveable figures, auto-playing code traces, request-flow diagrams, predict-first questions and spaced flashcards.",
+  "license": "MIT",
+  "private": true,
+  "repository": "github:NourEldinShobier/teach-me",
+  "exports": {
+    ".": "./opencode/index.mjs"
+  },
+  "files": [
+    "opencode",
+    "skills"
+  ]
+}

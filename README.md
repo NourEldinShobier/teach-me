@@ -56,3 +56,11 @@ The runtime has no dependencies. Lessons are content plus JSON configs plus, for
 ## Credits
 
 See [CREDITS.md](CREDITS.md). The pedagogy builds on Matt Pocock's `teach` skill; the machine figures on ideas from wheresryan22's `anatomy`.
+
+## OpenCode
+
+This repository is also an OpenCode 2 plugin: the same `skills/` folder is registered through `opencode/index.mjs`.
+
+```sh
+opencode plugin add github:NourEldinShobier/teach-me
+```
