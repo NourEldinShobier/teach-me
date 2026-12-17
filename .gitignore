@@ -1,4 +1,8 @@
 node_modules/
 .shots/
 sources/
+__pycache__/
+*.mp3
+templates/examples/**/audio/
+templates/examples/**/engine/
 *.log

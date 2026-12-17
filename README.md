@@ -9,9 +9,10 @@ Give it a topic, a tweet thread, a URL, a PDF or book chapter, a code snippet, a
 - **Request-flow diagrams** for infra: boxes, zones and arrows with a packet that walks the path (great for AWS, DNS, TLS).
 - **Predict first, then see**, scenario questions where wrong answers teach, spot-the-bug, explain-it-back.
 - **Flashcards** with spaced repetition, cloze cards, German gender colours and text-to-speech, Anki TSV export.
+- **Narrated lessons**: Scrimba-style slides that animate with a voice generated on your computer, word-highlighted captions, sandboxes you pause into, several narration languages.
 - **Progress** saved in the browser, with "Copy my progress for Claude" so your agent can coach what you missed.
 
-Every lesson goes through a critic before you see it: quiz hygiene, the code trace must match the real program's output, sources required, and a headless browser pass that scrubs every animation at 0.1 s to catch jumps, plus desktop and narrow screenshots.
+Every interactive lesson goes through a critic before you see it: quiz hygiene, the code trace must match the real program's output, sources required, and a headless browser pass that scrubs every animation at 0.1 s to catch jumps, plus desktop and narrow screenshots.
 
 ## Install
 
@@ -32,6 +33,7 @@ Needs [Bun](https://bun.sh) for the build and check scripts, and Chrome or Edge 
 | `explain how a toilet refills, visually` | a cut-away machine with step buttons and live litres |
 | `/teach-me:course` in an empty folder, then "this Udemy AWS course" | a workspace: mission, queue of lectures, one lesson per lecture, records, review deck |
 | `/teach-me:course` with an EPUB or PDF, "chapter 4" | a lesson for that chapter; soft-skill books become practice lessons with scenarios |
+| `/teach-me:narrate` + lecture slides or "German A1" | a narrated, animated course with local voices, after asking what and in which language |
 | `/teach-me:language German A2, at the doctor` | vocabulary with audio and gender colours, cloze drills, roleplay in chat, an error log |
 
 Single lessons land in `~/TeachMe/` with a library page at `~/TeachMe/index.html`. Courses live in the folder you start them in.
@@ -41,14 +43,26 @@ Single lessons land in `~/TeachMe/` with a library page at `~/TeachMe/index.html
 - **learn**: one lesson from any input. Claude also picks it when you ask to be taught something.
 - **course** (`/teach-me:course`): multi-session workspace, compatible with Matt Pocock's `teach` layout (MISSION, RESOURCES, learning records, lessons, reference sheets, glossary), plus a queue for courses and books, and a shared flashcard review page.
 - **language** (`/teach-me:language`): language study with placement, themed lessons, production practice and an error log.
+- **narrate** (`/teach-me:narrate`): narrated, animated lessons from slides, a PDF, a course or a language goal.
+
+## Narrated lessons
+
+Needs [uv](https://docs.astral.sh/uv/), Node or Bun, and disk space for models (kept in `~/TeachMe/tts`, or `TEACHME_TTS`). Built for Windows and macOS (not yet tested on macOS). The skill runs the setup for you; by hand:
+
+```bash
+uv run --no-project scripts/narrated/setup.py            # Kokoro, Piper, Supertonic
+uv run --no-project scripts/narrated/setup.py egyptian   # optional, Egyptian Arabic, non-commercial weights
+```
+
+Voices, licences, the scene contract and lessons learned are in [references/narrated.md](references/narrated.md).
 
 ## Layout
 
 ```
-skills/            learn, course, language
+skills/            learn, course, language, narrate
 references/        pedagogy, routing (input → format → figure), components (runtime API), engines, inputs, language, workspace formats
-templates/         tm.css + tm.js (the runtime), shell.html, examples/ (one finished lesson per format)
-scripts/           build.ts (inline the runtime, refresh the library), check.ts (the critic)
+templates/         tm.css + tm.js (the runtime), shell.html, narrated/ (narrated player), examples/ (one finished lesson per format)
+scripts/           build.ts (inline the runtime, refresh the library), check.ts (the critic), narrated/ (setup, narration, checks, share zip)
 ```
 
 The runtime has no dependencies. Lessons are content plus JSON configs plus, for custom figures, a small pure model; Claude never rewrites the runtime.

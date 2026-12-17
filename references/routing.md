@@ -15,6 +15,8 @@ Pick the format first, then the figure. When two fit, pick the smaller one. The 
 | Soft skills, communication, leadership, habits, life topics, non-technical books | `practice` | decision `scene` or a sequence of scenario `quiz` steps (what would you say next?) | explain-back, a "try it this week" checklist, cards for the principles |
 | A human language (German first) | `language` via the `language` skill | `cards` with audio, cloze, gender colours | dialogue with 🔊, production prompts for chat |
 
+Audio, narration, a play-along or Scrimba style, for any row above: use the `narrate` skill.
+
 "3D" requests: build an isometric SVG figure (`tm.iso`) by default. Use real WebGL/three.js only when depth carries the meaning (orbits, molecules, rotating parts) and the user wants it; load three.js from a pinned CDN URL (`https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js`) and keep the step buttons and numbers in the runtime.
 
 ## Format contracts

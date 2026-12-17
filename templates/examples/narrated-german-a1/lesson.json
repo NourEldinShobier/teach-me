@@ -1,0 +1,13 @@
+{
+  "voices": [
+    {
+      "id": "en", "label": "English", "lang": "en",
+      "tts": { "engine": "kokoro", "voice": "af_heart" },
+      "say": { "de": { "engine": "piper", "voice": "de_DE-thorsten-high" } }
+    },
+    {
+      "id": "de", "label": "Deutsch (immersion)", "lang": "de",
+      "tts": { "engine": "piper", "voice": "de_DE-thorsten-high" }
+    }
+  ]
+}

@@ -22,6 +22,10 @@ Use the current folder if it has `MISSION.md`, else `~/TeachMe/<language>/` (cre
 5. **Roleplay** on request: stay in the scene with no corrections, then a short debrief listing at most three fixes.
 6. **Error log**: store each mistake by rule key (`"mit + dative"`, `"verb second"`, `"die Hunde plural"`) with the learner's sentence and date in `errors.json`. Bring a rule back in new sentences until the learner gets it right unaided on a later day, then mark it fixed.
 
+## Narrated lessons
+
+When the learner asks for audio, narration, listening practice or Scrimba style, follow `<plugin>/skills/narrate/SKILL.md`: explanations in their language, target-language words spoken by a target-language voice.
+
 ## Correctness
 
 Check every noun's gender and plural and every irregular verb's forms against a dictionary you fetch (Wiktionary, DWDS, Duden) before it goes on a card; set `"verified": true` only then. If you can't check, keep the card but say so in its `note`.

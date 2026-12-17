@@ -49,6 +49,8 @@ sources/              raw transcripts and chapter text (add to .gitignore)
 - Episode or chapter lessons use the `notes` format (technical) or the `practice` format (soft skills, life, non-fiction): a short readable summary in the user's terms, the core idea as a figure, what the instructor or author stresses, common mistakes, a quiz and cards. Add "where this fits" linking to earlier lessons. For AWS-style courses, prefer a `diagram` with a request trace and a "what breaks if" question; note exam-relevant facts in a callout when the course targets a certification.
 - Cite the lecture or chapter (title, number, timestamp or page) in the sources footer. Paraphrase; never paste transcripts or long passages into lessons.
 
+- If the user wants the course narrated (audio, play-along, Scrimba style), build its lessons with `<plugin>/skills/narrate/SKILL.md`; the queue and records stay as above.
+
 ## Teach-back sessions
 
 When the user says "test me" or "let me explain": they explain first in chat; you find the one or two smallest gaps, ask a question about each (Socratic), and give the answer after two tries. Record their own wording when they get it.

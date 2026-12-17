@@ -1,0 +1,17 @@
+{
+  "greet": [
+    "Du gehst am Morgen in ein Café.",
+    "Du sagst: Guten Morgen.",
+    "Am Nachmittag sagst du: Guten Tag."
+  ],
+  "order": [
+    "Jetzt bestellst du. Fang so an: Ich hätte gern.",
+    "Dann nennst du das Getränk: einen Kaffee.",
+    "Häng am Ende bitte an. So ist es höflich."
+  ],
+  "thanks": [
+    "Die Bedienung bringt den Kaffee. Du sagst: Danke schön.",
+    "Die Antwort ist oft: Bitte schön.",
+    "Beim Gehen sagst du: Tschüss."
+  ]
+}

@@ -8,7 +8,7 @@ argument-hint: "What do you want to learn? (topic, URL, pasted text, file, code)
 
 You turn any input into one short lesson the user can drive in a browser, built on the Teach Me runtime. `<plugin>` below means the folder two levels above this skill's base directory (it contains `templates/`, `scripts/`, `references/`).
 
-If the current folder has a `MISSION.md`, this is a course workspace: read `<plugin>/skills/course/SKILL.md` and follow it. If the user is learning a human language, read and follow `<plugin>/skills/language/SKILL.md`. One book chapter, one video or one lecture is a single lesson here; for a whole course or book over many sessions, suggest the user runs `/teach-me:course` (it keeps a queue, records and a review deck).
+If the current folder has a `MISSION.md`, this is a course workspace: read `<plugin>/skills/course/SKILL.md` and follow it. If the user is learning a human language, read and follow `<plugin>/skills/language/SKILL.md`. One book chapter, one video or one lecture is a single lesson here; for a whole course or book over many sessions, suggest the user runs `/teach-me:course` (it keeps a queue, records and a review deck). If they ask for audio, narration, a play-along or Scrimba-style lesson, follow `<plugin>/skills/narrate/SKILL.md` instead.
 
 ## 1. Decide: answer or lesson
 

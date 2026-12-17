@@ -19,6 +19,8 @@
 
 The runtime uses the browser's Web Speech API on click only. Voice quality depends on the system: on Windows, Edge's online "Natural" voices sound best; Chrome uses installed voices (add German in Windows Settings → Time & language → Speech). The page shows a notice when no German voice exists. Shift+click plays slowly.
 
+For recorded-quality audio with a local model, use a narrated lesson (`skills/narrate`).
+
 ## Levels (CEFR, short)
 
 A1 survive simple exchanges · A2 routine tasks, past tense · B1 handle travel and work situations, give reasons (*weil*, *dass*) · B2 discuss abstract topics, subjunctive (*Konjunktiv II*) · C1 flexible, nuanced, idioms.
