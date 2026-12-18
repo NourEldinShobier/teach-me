@@ -183,6 +183,15 @@ svg.links path.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s va
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(79,70,229,.45)}70%{box-shadow:0 0 0 26px rgba(79,70,229,0)}100%{box-shadow:0 0 0 0 rgba(79,70,229,0)}}
 @keyframes confetti{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 
+@media (max-height:820px) and (min-width:861px){
+  #app{grid-template-rows:44px minmax(0,1fr) auto auto}
+  #side{padding:6px}
+  #cap{min-height:50px;font-size:15px;line-height:1.4;padding:2px 24px 4px}
+  #cap p{max-width:1180px}
+  #bar{padding:2px 16px 4px;gap:2px}
+  #ctl .ib{height:32px}
+  #play{height:38px;width:38px}
+}
 @media (max-width:860px){
   #app,#app.noside{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "view" "cap" "bar"}
   #side{position:fixed;top:56px;bottom:0;left:0;width:272px;z-index:28}

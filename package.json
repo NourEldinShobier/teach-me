@@ -1,6 +1,6 @@
 {
   "name": "opencode-teach-me",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Turn any input (a topic, tweet thread, URL, book chapter, code, course episode, language goal) into short interactive lessons: driveable figures, auto-playing code traces, request-flow diagrams, predict-first questions and spaced flashcards, plus narrated Scrimba-style lessons with local voices.",
   "license": "MIT",
   "private": true,

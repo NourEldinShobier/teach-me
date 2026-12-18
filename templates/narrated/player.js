@@ -92,7 +92,7 @@ const pill = h('div', { id: 'pill' }); view.append(pill);
 
 let scale = 1;
 new ResizeObserver(() => {
-  scale = Math.min((view.clientWidth - 24) / 1280, (view.clientHeight - 16) / 720);
+  scale = Math.min((view.clientWidth - 12) / 1280, (view.clientHeight - 8) / 720);
   stage.style.transform = `scale(${scale}) translate(-50%,-50%)`;
 }).observe(view);
 
@@ -356,7 +356,7 @@ function showQuiz(sc) {
       if (ok) kit.confetti(at);
       store.quiz[sc.id + ':' + k] = ok ? 1 : 0; save();
       if (vis) try { q.reveal?.(vis, kit, ok); } catch (e) { console.error(e); }
-      card.scrollTo({ top: card.scrollHeight, behavior: 'smooth' });
+      $('.slot', ov).scrollIntoView({ block: 'nearest', behavior: 'smooth' });   // show the answer, keep as much of the question as fits
     };
     if (choice) ov.querySelectorAll('.opt').forEach((b, i) => b.onclick = () => {
       const all = ov.querySelectorAll('.opt'); all.forEach(x => x.disabled = true);
@@ -403,7 +403,7 @@ let chap = null;
 SCENES.forEach((sc, n) => {
   if (sc.chapter !== chap) { chap = sc.chapter; $('#side').append(h('h3', {}, chap)); }
   const b = h('button', { 'data-n': n, class: store.done[sc.id] ? 'done' : '' }, `<i></i><span>${sc.title}</span>${sc.quiz ? '<span class="q">quiz</span>' : ''}`);
-  b.onclick = () => { seekScene(n); if (innerWidth <= 860) app.classList.add('noside'); play(); };
+  b.onclick = () => { seekScene(n); if (innerWidth < 1500) app.classList.add('noside'); play(); };
   $('#side').append(b);
 });
 marks();
@@ -414,7 +414,7 @@ $('#prev').onclick = () => stepBy(-1);
 $('#next').onclick = () => stepBy(1);
 $('#replay').onclick = () => { seekScene(cur, 0); play(); };
 $('#menu').onclick = () => app.classList.toggle('noside');
-if (innerWidth <= 860) app.classList.add('noside');
+if (innerWidth < 1500) app.classList.add("noside");
 $('#speed').value = String(rate);
 $('#speed').onchange = e => { rate = +e.target.value; audio.playbackRate = rate; store.rate = rate; save(); };
 $('#ccbtn').classList.add('on');
