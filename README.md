@@ -1,80 +1,117 @@
 # Teach Me
 
-A Claude Code plugin that turns anything you want to learn into a short lesson you can drive in the browser.
+Tell Claude what you want to learn. Get a lesson you can click, play and break, right in your browser.
 
-Give it a topic, a tweet thread, a URL, a PDF or book chapter, a code snippet, a YouTube video or a Udemy lecture. You get one standalone HTML page with:
+![A narrated lesson: slides that move with the voice, a quiz, and a slide you can change](.github/demo.gif)
 
-- **Figures you drive**: step buttons that play a process on a drawn machine or diagram, Manual or Auto mode, live numbers from one model, a speed badge when time is sped up or slowed down.
-- **Code that runs itself**: a stepper that auto-plays a real trace of the program, line by line, with variables and output, and parameters you can change.
-- **Request-flow diagrams** for infra: boxes, zones and arrows with a packet that walks the path (great for AWS, DNS, TLS).
-- **Predict first, then see**, scenario questions where wrong answers teach, spot-the-bug, explain-it-back.
-- **Flashcards** with spaced repetition, cloze cards, German gender colours and text-to-speech, Anki TSV export.
-- **Narrated lessons**: Scrimba-style slides that animate with a voice generated on your computer, word-highlighted captions, sandboxes you pause into, several narration languages.
-- **Progress** saved in the browser, with "Copy my progress for Claude" so your agent can coach what you missed.
+## Start here
 
-Every interactive lesson goes through a critic before you see it: quiz hygiene, the code trace must match the real program's output, sources required, and a headless browser pass that scrubs every animation at 0.1 s to catch jumps, plus desktop and narrow screenshots.
+You need [Claude Code](https://code.claude.com/docs/en/setup).
 
-## Install
+**1. Install two small tools** (skip any you already have)
+
+Windows:
+
+```powershell
+winget install Oven-sh.Bun
+winget install astral-sh.uv
+```
+
+macOS:
+
+```bash
+brew install oven-sh/bun/bun uv
+```
+
+[Bun](https://bun.sh) builds the lessons. [uv](https://docs.astral.sh/uv/) runs the voices, so you can skip it if you only want lessons without sound.
+
+**2. Install the plugin**
 
 ```bash
 claude plugin marketplace add NourEldinShobier/teach-me
 claude plugin install teach-me@teach-me
 ```
 
-Needs [Bun](https://bun.sh) for the build and check scripts, and Chrome or Edge for the browser checks (optional).
+**3. Open a new terminal, type `claude`, then ask for something small**
 
-## Use
+```
+teach me how a toilet refills
+```
 
-| You type | You get |
+Claude builds the lesson and gives you a page to open. That's the whole setup.
+
+## What to type next
+
+Pick one. You don't need the others yet.
+
+| I want… | Type this |
 |---|---|
-| `/teach-me:learn` + a pasted tweet thread about `/docs` vs `/docs/` | a 4-minute micro lesson with a live URL resolver and a traced redirect |
-| `teach me how closures capture loop variables in Python` | a code trace that auto-plays the real run, then spot-the-bug |
-| `/teach-me:learn how does a request reach a private EC2 instance?` | a VPC diagram you can trace, and a sim that breaks a route table |
-| `explain how a toilet refills, visually` | a cut-away machine with step buttons and live litres |
-| `/teach-me:course` in an empty folder, then "this Udemy AWS course" | a workspace: mission, queue of lectures, one lesson per lecture, records, review deck |
-| `/teach-me:course` with an EPUB or PDF, "chapter 4" | a lesson for that chapter; soft-skill books become practice lessons with scenarios |
-| `/teach-me:narrate` + lecture slides or "German A1" | a narrated, animated course with local voices, after asking what and in which language |
-| `/teach-me:language German A2, at the doctor` | vocabulary with audio and gender colours, cloze drills, roleplay in chat, an error log |
+| one quick lesson | `teach me how closures work in Python` |
+| a lesson from something I have | `/teach-me:learn` + a link, PDF, code or pasted text |
+| a voice that explains it to me | `/teach-me:narrate` + my slides, a PDF or a topic |
+| a whole course or book, bit by bit | `/teach-me:course` in an empty folder |
+| to learn a language | `/teach-me:language German A2, at the doctor` |
 
-Single lessons land in `~/TeachMe/` with a library page at `~/TeachMe/index.html`. Courses live in the folder you start them in.
+Your lessons are saved in the `TeachMe` folder in your home folder. Open `index.html` there to see them all. Courses stay in the folder you started them in.
 
-## Skills
+## Why it's easier to stick with
 
-- **learn**: one lesson from any input. Claude also picks it when you ask to be taught something.
-- **course** (`/teach-me:course`): multi-session workspace, compatible with Matt Pocock's `teach` layout (MISSION, RESOURCES, learning records, lessons, reference sheets, glossary), plus a queue for courses and books, and a shared flashcard review page.
-- **language** (`/teach-me:language`): language study with placement, themed lessons, production practice and an error log.
-- **narrate** (`/teach-me:narrate`): narrated, animated lessons from slides, a PDF, a course or a language goal.
+- **You do things.** Press buttons, change values, see what happens.
+- **You guess first.** Wrong answers explain themselves.
+- **You can stop anywhere.** Your progress is saved in the browser.
+- **You can listen.** Narrated lessons highlight each word as it's spoken, and you can pause to play with the slide.
 
 ## Narrated lessons
 
-Needs [uv](https://docs.astral.sh/uv/), Node or Bun, and disk space for models (kept in `~/TeachMe/tts`, or `TEACHME_TTS`). Built for Windows and macOS (not yet tested on macOS). The skill runs the setup for you; by hand:
+`/teach-me:narrate` asks what you want to learn and in which language, then does the voice setup for you.
 
-```bash
-uv run --no-project scripts/narrated/setup.py            # Kokoro, Piper, Supertonic
-uv run --no-project scripts/narrated/setup.py egyptian   # optional, Egyptian Arabic, non-commercial weights
-```
+- **The voices run on your computer.** No voice service, no extra API key. Claude still writes the lesson, so building one needs your normal Claude Code connection.
+- **Finished lessons work offline.**
+- **The first one is slow.** It downloads the voices once. On a PC with an NVIDIA GPU that's about 2.5 GB for English, plus about 3 GB more for Egyptian Arabic.
 
-Voices, licences, the scene contract and lessons learned are in [references/narrated.md](references/narrated.md).
+| Voice | Good to know |
+|---|---|
+| English | no GPU needed |
+| Egyptian Arabic | non-commercial use only; an NVIDIA GPU is recommended |
+| German, Spanish, French, standard Arabic and more | see [the voice list](references/narrated.md#models) |
 
-## Layout
+Built on Windows. Narration should work on macOS too, but it hasn't been tested there yet.
 
-```
-skills/            learn, course, language, narrate
-references/        pedagogy, routing (input → format → figure), components (runtime API), engines, inputs, language, workspace formats
-templates/         tm.css + tm.js (the runtime), shell.html, narrated/ (narrated player), examples/ (one finished lesson per format)
-scripts/           build.ts (inline the runtime, refresh the library), check.ts (the critic), narrated/ (setup, narration, checks, share zip)
-```
+## If something doesn't work
 
-The runtime has no dependencies. Lessons are content plus JSON configs plus, for custom figures, a small pure model; Claude never rewrites the runtime.
+| Problem | Fix |
+|---|---|
+| `/teach-me:learn` doesn't show up | close Claude Code and open it again |
+| `bun` or `uv` not found | open a new terminal, then try again |
+| Claude can't check the lesson in a browser | install Google Chrome (optional, used to test lessons before you see them) |
 
-## Credits
+Still stuck? [Open an issue](https://github.com/NourEldinShobier/teach-me/issues) and paste the error.
 
-See [CREDITS.md](CREDITS.md). The pedagogy builds on Matt Pocock's `teach` skill; the machine figures on ideas from wheresryan22's `anatomy`.
+## More details
 
-## OpenCode
+<details>
+<summary>What a lesson can contain</summary>
 
-This repository is also an OpenCode 2 plugin: the same `skills/` folder is registered through `opencode/index.mjs`.
+- **Figures you drive**: buttons that play a process step by step on a drawn machine or diagram.
+- **Code that runs itself**: a real trace of the program, line by line, with variables and output.
+- **Request-flow diagrams**: a packet that walks through your AWS, DNS or TLS setup.
+- **Questions**: predict first, spot the bug, explain it back.
+- **Flashcards**: spaced repetition, cloze cards, German gender colours, text-to-speech, Anki export.
+- **Notes**: highlight text and attach notes. "Copy my progress for Claude" lets Claude help with what you missed.
+
+Interactive lessons are checked before you see them: the code trace must match the program's real output, sources are required, and a browser run looks for broken animations.
+
+</details>
+
+<details>
+<summary>Use it with OpenCode 2</summary>
 
 ```sh
 opencode plugin add github:NourEldinShobier/teach-me
 ```
+
+</details>
+
+## Credits
+
+MIT licensed. Built on ideas and material from Matt Pocock's `teach` skill and others: see [CREDITS.md](CREDITS.md).

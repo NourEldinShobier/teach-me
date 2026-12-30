@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url"
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 const skillsDir = join(root, "skills")
 
-/** `{name, description, body}` of a SKILL.md; the front matter holds only those two keys. */
+/** `{name, description, body}` of a SKILL.md; other front matter keys are ignored. */
 function parseSkill(text) {
   const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(text)
   if (!m) return { name: "", description: "", body: text }

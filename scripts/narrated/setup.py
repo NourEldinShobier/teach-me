@@ -19,6 +19,16 @@ PACKAGES = {
 }
 
 
+def install(cmd, env, tries=3):
+    """The downloads are large (PyTorch is up to 2 GB), so retry. uv keeps finished packages in its cache."""
+    for n in range(1, tries + 1):
+        if subprocess.run(cmd, env=env).returncode == 0:
+            return
+        if n < tries:
+            print(f"install failed, trying again ({n + 1} of {tries})", flush=True)
+    sys.exit("The install failed. The real error is above. If it is a download error, check your connection and run the same command again. Finished downloads are kept.")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("env", nargs="*", help=f"any of: {', '.join(PACKAGES)} (default: base)")
@@ -33,6 +43,7 @@ def main():
         sys.exit("uv is required: https://docs.astral.sh/uv/getting-started/installation/")
     TTS_HOME.mkdir(parents=True, exist_ok=True)
     env = model_env()
+    env.setdefault("UV_HTTP_TIMEOUT", "300")  # uv's 30 s default is short for slow connections
     for name in args.env or ["base"]:
         py = venv_python(name)
         if not py.exists():
@@ -44,7 +55,7 @@ def main():
         if name == "base":
             pkgs += [f"misaki[{x}]" for x in ("ja", "zh") if getattr(args, x)]
         # --torch-backend auto picks CUDA wheels for an NVIDIA GPU, and the normal wheels (MPS) on macOS
-        subprocess.run([uv, "pip", "install", "--python", str(py), "--torch-backend", "auto", *pkgs], check=True, env=env)
+        install([uv, "pip", "install", "--python", str(py), "--torch-backend", "auto", *pkgs], env)
         check = "import torch; print('torch', torch.__version__, 'cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu')"
         subprocess.run([str(py), "-c", check], env=env)
         print(f"ready: {TTS_HOME / f'venv-{name}'}")
