@@ -6,3 +6,5 @@ __pycache__/
 templates/examples/**/audio/
 templates/examples/**/engine/
 *.log
+templates/examples/*/index.html
+!templates/examples/narrated-german-a1/index.html

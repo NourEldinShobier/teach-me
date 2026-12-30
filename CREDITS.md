@@ -1,8 +1,6 @@
-# Credits and licences
+# Credits
 
-## Included in this repository
-
-These licences ask for their notice to travel with the code, so this file must stay.
+Teach Me includes some material from these projects.
 
 | Project | What is included | Licence |
 |---|---|---|
@@ -10,13 +8,9 @@ These licences ask for their notice to travel with the code, so this file must s
 | [shadcn/ui](https://github.com/shadcn-ui/ui) | colour tokens and component styles, rewritten as plain CSS in `templates/tm.css` | MIT, Copyright (c) 2023 shadcn |
 | [Lucide](https://github.com/lucide-icons/lucide) | icon paths in `templates/tm.js` | ISC, Copyright (c) 2026 Lucide Icons and Contributors; some icons come from Feather, MIT, Copyright (c) 2013-present Cole Bemis |
 
-## Ideas
+The machine figures were inspired by [anatomy](https://github.com/wheresryan22/anatomy) and [colorfigures](https://april-zhu.com/colorfigures), the code traces by [Learn Arduino](https://learn-arduino-red.vercel.app), and the narrated lessons by [Scrimba](https://scrimba.com).
 
-No code copied: [anatomy](https://github.com/wheresryan22/anatomy) by Ryan (machine figures), [Hairline](https://hairline.lucasmarkes.com) by Lucas Markes, [colorfigures](https://april-zhu.com/colorfigures) by April Zhu, [Learn Arduino](https://learn-arduino-red.vercel.app), [Scrimba](https://scrimba.com), and the explorable explanations of Bret Victor, Nicky Case, Bartosz Ciechanowski and Red Blob Games.
-
-## Voices
-
-Not included; setup downloads them to your computer. Models and licences: [references/narrated.md](references/narrated.md#models).
+The voice models are downloaded during setup. Their licences are in [references/narrated.md](references/narrated.md#models).
 
 ## Licence texts
 

@@ -20,7 +20,7 @@ For a language course, the explanations are in the learner's language and every 
 
 ## 3. Set up once
 
-`uv run --no-project <plugin>/scripts/narrated/setup.py` (add `egyptian` or `chatterbox` only if a chosen voice needs it). Say that models download on first use and can take several GB.
+`uv run --no-project <plugin>/scripts/narrated/setup.py` (add `egyptian` only for the Egyptian voice). Say that models download on first use and can take several GB.
 
 ## 4. Build
 

@@ -2,6 +2,6 @@
   "name": "teach-me",
   "owner": { "name": "Nour Shobier" },
   "plugins": [
-    { "name": "teach-me", "source": "./", "version": "0.2.2", "description": "Interactive and narrated lessons from anything you want to learn." }
+    { "name": "teach-me", "source": "./", "version": "0.2.3", "description": "Interactive and narrated lessons from anything you want to learn." }
   ]
 }

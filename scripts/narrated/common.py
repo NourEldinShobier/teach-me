@@ -5,7 +5,7 @@ import pathlib
 PLUGIN = pathlib.Path(__file__).resolve().parents[2]
 TTS_HOME = pathlib.Path(os.environ.get("TEACHME_TTS") or pathlib.Path.home() / "TeachMe" / "tts").expanduser().resolve()
 # engine name -> venv it runs in
-VENVS = {"kokoro": "base", "piper": "base", "supertonic": "base", "voicetut": "egyptian", "chatterbox": "chatterbox"}
+VENVS = {"kokoro": "base", "piper": "base", "supertonic": "base", "voicetut": "egyptian"}
 
 
 def venv_python(name):

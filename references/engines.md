@@ -34,16 +34,11 @@ For live parameter chips, port the program to a JS `tm.trace()` function that em
 - Labels light up while their part works. Every dial and label sits on a face nothing else hides.
 - Handwritten sound words on actions (`"sound": "psssh"` on a step) are optional and good for kids.
 - Size: 40-80 parts by default. Bigger only if the user asks.
-- If the `anatomy` skill (wheresryan22/anatomy) is installed, the user may prefer it for a showpiece machine; Teach Me's `scene` is for figures that serve a lesson.
-- If the `hairline-create` skill is installed and the user wants a pointer-reactive isometric line figure, use it and embed its HTML with `<iframe srcdoc>` or inline it.
 
 ## diagrams for architecture and infra
 
 - The built-in `diagram` covers up to ~12 nodes with a request trace. Use AWS service names as labels with generic shapes; don't ship official icons.
-- For bigger architecture maps, sequence diagrams, ERDs or timelines, delegate when installed:
-  - `archify`: explorable HTML architecture, sequence, data-flow, ERD and timeline diagrams. Generate it as its own file next to the lesson and link it, or embed with an `<iframe>`.
-  - `diagram-design`: editorial SVG diagrams in many types. Inline the SVG in a `.tm-card`.
-  - If neither is installed, split the system into two built-in diagrams instead.
+- Split a bigger system into two diagrams.
 
 ## Motion rules
 

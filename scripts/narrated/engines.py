@@ -88,19 +88,7 @@ def voicetut(spec, lang):
     return speak
 
 
-def chatterbox(spec, lang):
-    from chatterbox.mtl_tts import ChatterboxMultilingualTTS
-    model = ChatterboxMultilingualTTS.from_pretrained(device=device())
-    ref = spec.get("ref")  # optional voice-cloning sample; only use a voice you have permission for
-
-    def speak(text):
-        wav = model.generate(text, language_id=lang, **({"audio_prompt_path": ref} if ref else {}))
-        return wav.squeeze().cpu().numpy(), model.sr, None
-
-    return speak
-
-
-BUILTIN = {"kokoro": kokoro, "piper": piper, "supertonic": supertonic, "voicetut": voicetut, "chatterbox": chatterbox}
+BUILTIN = {"kokoro": kokoro, "piper": piper, "supertonic": supertonic, "voicetut": voicetut}
 
 
 def load(spec, lang, lesson_dir):

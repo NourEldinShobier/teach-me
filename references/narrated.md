@@ -123,7 +123,6 @@ A voice and its `say` voices run in one environment, so they must use engines fr
 | German | `piper`, `de_DE-thorsten-high` | base | Piper GPL-3.0, voice CC0 | offline, CPU |
 | Arabic (standard) and other languages in its list | `supertonic`, `F1` or `M1` | base | code MIT, weights OpenRAIL-M | ar bg cs da de el en es et fi fr hi hr hu id it ja ko lt lv nl pl pt ro ru sk sl sv tr uk vi; no Chinese. Set `lang` to the code |
 | Egyptian Arabic | `voicetut`, `Yasmin` | egyptian | VoiceTut card says Apache-2.0, but the OmniVoice weights behind it are CC-BY-NC: **non-commercial only** | GPU recommended, several GB |
-| Higher quality, voice cloning | `chatterbox` | chatterbox | MIT | not tested here; slow on CPU. Clone only voices you have permission for |
 
 Voice lists: Kokoro `huggingface.co/hexgrad/Kokoro-82M` (VOICES.md), Piper `github.com/OHF-Voice/piper1-gpl` (docs/VOICES.md).
 
@@ -145,7 +144,7 @@ Needs [uv](https://docs.astral.sh/uv/) and Node or Bun. `setup.py` creates Pytho
 | uv | `winget install astral-sh.uv` | `brew install uv` |
 | optional tools | `winget install ffmpeg`, espeak-ng `.msi` from its GitHub releases | `brew install ffmpeg espeak-ng` |
 | device | NVIDIA GPU (CUDA wheels chosen by `uv --torch-backend auto`), else CPU | Apple Silicon (MPS), else CPU |
-| extra environments | `setup.py egyptian`, `setup.py chatterbox` | same |
+| extra environment | `setup.py egyptian` | same |
 
 `TEACHME_DEVICE=cpu|cuda|mps` overrides the device. macOS has not been tested yet, Apple Silicon or Intel.
 

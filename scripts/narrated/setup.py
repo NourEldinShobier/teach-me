@@ -2,7 +2,6 @@
 
     uv run --no-project setup.py                 base: Kokoro, Piper, Supertonic
     uv run --no-project setup.py egyptian        VoiceTut Egyptian Arabic (several GB, non-commercial weights)
-    uv run --no-project setup.py chatterbox      Chatterbox Multilingual
     add --align for stable-ts word alignment, --ja / --zh for Japanese or Mandarin Kokoro voices
 """
 import argparse
@@ -15,7 +14,6 @@ from common import TTS_HOME, model_env, venv_python
 PACKAGES = {
     "base": ["kokoro>=0.9.4", "piper-tts", "supertonic"],
     "egyptian": ["voicetut-tts", "omnivoice", "stable-ts", "piper-tts"],
-    "chatterbox": ["chatterbox-tts", "piper-tts"],
 }
 
 

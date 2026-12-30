@@ -1,14 +1,14 @@
 # Teach Me
 
-Tell Claude what you want to learn. Get a lesson you can click, play and break, right in your browser.
+A Claude Code plugin that turns whatever you want to learn into an interactive lesson in your browser, with quizzes and, if you want, a voice that explains it.
 
-![A narrated lesson: slides that move with the voice, a quiz, and a slide you can change](.github/demo.gif)
+![A narrated lesson with a quiz and a slide you can change](.github/demo.gif)
 
-## Start here
+## Setup
 
 You need [Claude Code](https://code.claude.com/docs/en/setup).
 
-**1. Install two small tools** (skip any you already have)
+**1. Install [Bun](https://bun.sh) and [uv](https://docs.astral.sh/uv/)** (uv is only for the voices)
 
 Windows:
 
@@ -23,8 +23,6 @@ macOS:
 brew install oven-sh/bun/bun uv
 ```
 
-[Bun](https://bun.sh) builds the lessons. [uv](https://docs.astral.sh/uv/) runs the voices, so you can skip it if you only want lessons without sound.
-
 **2. Install the plugin**
 
 ```bash
@@ -32,86 +30,38 @@ claude plugin marketplace add NourEldinShobier/teach-me
 claude plugin install teach-me@teach-me
 ```
 
-**3. Open a new terminal, type `claude`, then ask for something small**
+**3. Open a new terminal, run `claude` and try it**
 
 ```
 teach me how a toilet refills
 ```
 
-Claude builds the lesson and gives you a page to open. That's the whole setup.
+## What you can ask for
 
-## What to type next
-
-Pick one. You don't need the others yet.
-
-| I want… | Type this |
+| I want | Type this |
 |---|---|
-| one quick lesson | `teach me how closures work in Python` |
-| a lesson from something I have | `/teach-me:learn` + a link, PDF, code or pasted text |
-| a voice that explains it to me | `/teach-me:narrate` + my slides, a PDF or a topic |
-| a whole course or book, bit by bit | `/teach-me:course` in an empty folder |
-| to learn a language | `/teach-me:language German A2, at the doctor` |
+| a quick lesson | `teach me how closures work in Python` |
+| a lesson from a link, PDF or code | `/teach-me:learn` and paste it |
+| a lesson with a voice | `/teach-me:narrate` and a topic, slides or a PDF |
+| a whole course or book | `/teach-me:course` in an empty folder |
+| a language | `/teach-me:language German A2, at the doctor` |
 
-Your lessons are saved in the `TeachMe` folder in your home folder. Open `index.html` there to see them all. Courses stay in the folder you started them in.
+Single lessons are saved in `TeachMe` in your home folder. Open `index.html` there to see them all.
 
-## Why it's easier to stick with
+## Voices
 
-- **You do things.** Press buttons, change values, see what happens.
-- **You guess first.** Wrong answers explain themselves.
-- **You can stop anywhere.** Your progress is saved in the browser.
-- **You can listen.** Narrated lessons highlight each word as it's spoken, and you can pause to play with the slide.
+The voices run on your own computer. Claude writes the lesson, so you need to be online for that part, but finished lessons work offline.
 
-## Narrated lessons
+English and Egyptian Arabic work, and so do German, Spanish, French and [more](references/narrated.md#models). The Egyptian voice is for non-commercial use only and runs best with an NVIDIA GPU.
 
-`/teach-me:narrate` asks what you want to learn and in which language, then does the voice setup for you.
+The first narrated lesson takes a while because it downloads the voices: up to 2.5 GB for English, and about 3 GB more for Egyptian Arabic. I built this on Windows and haven't tested the voices on macOS yet.
 
-- **The voices run on your computer.** No voice service, no extra API key. Claude still writes the lesson, so building one needs your normal Claude Code connection.
-- **Finished lessons work offline.**
-- **The first one is slow.** It downloads the voices once. On a PC with an NVIDIA GPU that's about 2.5 GB for English, plus about 3 GB more for Egyptian Arabic.
-
-| Voice | Good to know |
-|---|---|
-| English | no GPU needed |
-| Egyptian Arabic | non-commercial use only; an NVIDIA GPU is recommended |
-| German, Spanish, French, standard Arabic and more | see [the voice list](references/narrated.md#models) |
-
-Built on Windows. Narration should work on macOS too, but it hasn't been tested there yet.
-
-## If something doesn't work
-
-| Problem | Fix |
-|---|---|
-| `/teach-me:learn` doesn't show up | close Claude Code and open it again |
-| `bun` or `uv` not found | open a new terminal, then try again |
-| Claude can't check the lesson in a browser | install Google Chrome (optional, used to test lessons before you see them) |
-
-Still stuck? [Open an issue](https://github.com/NourEldinShobier/teach-me/issues) and paste the error.
-
-## More details
-
-<details>
-<summary>What a lesson can contain</summary>
-
-- **Figures you drive**: buttons that play a process step by step on a drawn machine or diagram.
-- **Code that runs itself**: a real trace of the program, line by line, with variables and output.
-- **Request-flow diagrams**: a packet that walks through your AWS, DNS or TLS setup.
-- **Questions**: predict first, spot the bug, explain it back.
-- **Flashcards**: spaced repetition, cloze cards, German gender colours, text-to-speech, Anki export.
-- **Notes**: highlight text and attach notes. "Copy my progress for Claude" lets Claude help with what you missed.
-
-Interactive lessons are checked before you see them: the code trace must match the program's real output, sources are required, and a browser run looks for broken animations.
-
-</details>
-
-<details>
-<summary>Use it with OpenCode 2</summary>
+## OpenCode 2
 
 ```sh
 opencode plugin add github:NourEldinShobier/teach-me
 ```
 
-</details>
+## License
 
-## Credits
-
-MIT licensed. Built on ideas and material from Matt Pocock's `teach` skill and others: see [CREDITS.md](CREDITS.md).
+MIT. Some parts come from other open source projects, listed in [CREDITS.md](CREDITS.md).
